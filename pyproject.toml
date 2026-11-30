@@ -21,9 +21,9 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "oarepo-runtime>=9.0.0a1",
-    "oarepo-workflows>=10.0.0a1",
-    "oarepo-requests>=12.0.0a1",
+    "oarepo-runtime>=9.0.0a1,<10.0.0",
+    "oarepo-workflows>=10.0.0a1,<11.0.0",
+    "oarepo-requests>=12.0.0a1,<13.0.0",
 ]
 
 [project.urls]
