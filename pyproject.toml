@@ -8,33 +8,19 @@ license = "MIT"
 requires-python = ">=3.14,<3.15"
 
 dependencies = [
-    "oarepo[rdm,tests]>=14.2.1b10.dev7,<15.0.0",
+    "oarepo[tests]>=15.0.0b10.dev0,<16",
     "deepmerge",
 
     # invenio dependencies with version constraints
     "invenio-app>=3.0.0,<4.0.0",
-    "invenio-communities>=28.0.0,<29.0.0",
-    "invenio-drafts-resources>=10.0.0,<11.0.0",
+    "invenio-communities>=30.0.0,<31.0.0",
+    "invenio-drafts-resources>=12.0.0,<13.0.0",
     "invenio-search>=3.0.0,<4.0.0",
     "pytest-invenio>=4.0.0,<5.0.0",
 ]
 
 [project.urls]
 Homepage = "https://github.com/oarepo/pytest_oarepo"
-
-[project.optional-dependencies]
-dev = [
-    "oarepo-runtime>=6.0.0,<7.0.0",
-    "oarepo-workflows>=6.0.0,<7.0.0",
-    "oarepo-requests>=8.0.0,<9.0.0",
-    "pytest>=7.1.2",
-]
-tests = [
-    "pytest>=7.1.2",
-]
-oarepo14 = [
-    "oarepo[rdm,tests]>=14.0.0,<15.0.0",
-]
 
 [[tool.mypy.overrides]]
 module = ["untyped_package.*"]
