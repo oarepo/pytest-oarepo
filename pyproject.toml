@@ -1,6 +1,6 @@
 [project]
 name = "pytest-oarepo"
-version = "8.0.0a1"
+version = "8.0.1a1"
 description = ""
 readme = "README.md"
 license = "MIT"
