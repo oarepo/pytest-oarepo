@@ -71,7 +71,7 @@ def init_communities_cf(app: Flask, cache: Any) -> None:
     result = app.test_cli_runner().invoke(create_communities_custom_field, [])
     if result.exit_code != 0:
         raise RuntimeError(f"Failed to initialize communities custom fields: {result.output}")
-    Community.index.refresh()  # ty: ignore[unresolved-attribute]
+    Community.index.refresh()
 
 
 @pytest.fixture
@@ -139,7 +139,7 @@ def community_get_or_create(minimal_community: dict[str, Any]) -> CommunityGetOr
                 community_dict,
             )
             c = c._obj
-            Community.index.refresh()  # ty: ignore[unresolved-attribute]
+            Community.index.refresh()
             _index_users()
             community_owner._identity = None
 
