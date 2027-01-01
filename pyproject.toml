@@ -9,6 +9,7 @@ requires-python = ">=3.14,<3.15"
 
 dependencies = [
     "oarepo[tests]>=15.0.0b10.dev0,<16",
+    "oarepo-invenio-typing-stubs>=1.0.0b2",
     "deepmerge",
 
     # invenio dependencies with version constraints

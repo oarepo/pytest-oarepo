@@ -22,7 +22,7 @@ def resourcetypes_rt(app, db) -> VocabularyType:
     existing = db.session.query(VocabularyType).filter_by(id="resourcetypes").first()
     if existing:
         return existing
-    vt = VocabularyType(id="resourcetypes", pid_type="v-rt")  # ty: ignore[unknown-argument]
+    vt = VocabularyType(id="resourcetypes", pid_type="v-rt")
     db.session.add(vt)
     db.session.commit()
     return vt
@@ -36,7 +36,7 @@ def resourcetype_dataset(app, db, resourcetypes_rt) -> Vocabulary:
             record_from_result(
                 current_service.read(
                     system_identity,  # our typing issue
-                    ("resourcetypes", "dataset"),  # ty: ignore[invalid-argument-type]
+                    ("resourcetypes", "dataset"),
                 )
             ),
         )

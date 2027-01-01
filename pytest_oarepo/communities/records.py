@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 class CreateCommunityRecordFn(Protocol):
     """Callable to create a record in a community."""
 
-    def __call__(  # noqa PLR0913
+    def __call__(
         self,
         identity: Identity,
         community_id: str,

@@ -18,7 +18,7 @@ if TYPE_CHECKING:
     from flask_principal import Identity
     from invenio_records_resources.services import RecordService
     from invenio_requests.services.requests import RequestItem
-    from invenio_requests.services.requests.service import RequestsService
+    from oarepo_requests.services.oarepo.service import OARepoRequestsService
 
 can_comment_only_receiver = [
     Receiver(),
@@ -73,7 +73,7 @@ class SubmitRequestFn(Protocol):
 
 
 @pytest.fixture
-def requests_service() -> RequestsService:
+def requests_service() -> OARepoRequestsService:
     """Return current requests service proxy."""
     from oarepo_requests.proxies import current_requests_service
 
@@ -109,7 +109,7 @@ def request_type_additional_data() -> dict[str, Any]:
 def create_request(
     request_type_additional_data: dict[str, Any],
     record_service: RecordService,
-    requests_service: RequestsService,
+    requests_service: OARepoRequestsService,
 ) -> CreateRequestFn:
     """Return base function for creating a request."""
 
@@ -227,7 +227,7 @@ def create_request_on_record(
 @pytest.fixture
 def submit_request_on_draft(
     create_request_on_draft: CreateRequestOnTopicFn,
-    requests_service: RequestsService,
+    requests_service: OARepoRequestsService,
 ) -> SubmitRequestFn:
     """Fixture for creating and submitting request on a draft in one call."""
 
@@ -254,7 +254,7 @@ def submit_request_on_draft(
         )
         return requests_service.execute_action(
             identity,
-            id_=create_response["id"],
+            id_=create_response.id,
             action="submit",
             data=submit_additional_data,
             expand=expand,
@@ -266,7 +266,7 @@ def submit_request_on_draft(
 @pytest.fixture
 def submit_request_on_record(
     create_request_on_record: CreateRequestOnTopicFn,
-    requests_service: RequestsService,
+    requests_service: OARepoRequestsService,
 ) -> SubmitRequestFn:
     """Fixture for creating and submitting request on a published record in one call."""
 
@@ -292,7 +292,7 @@ def submit_request_on_record(
         )
         return requests_service.execute_action(
             identity,
-            id_=create_response["id"],
+            id_=create_response.id,
             action="submit",
             data=submit_additional_data,
             expand=expand,

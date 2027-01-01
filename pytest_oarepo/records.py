@@ -167,7 +167,9 @@ def record_with_files_factory(
             **service_kwargs,
         )
         # _draft_files is not typed
-        files_service = record_service._draft_files  # ty: ignore[unresolved-attribute]
+        files_service = record_service._draft_files
+        if files_service is None:
+            raise TypeError("File service not enabled on drafts")
         upload_file(identity, draft["id"], files_service)
         record = record_service.publish(
             system_identity,
